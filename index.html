@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>titre-ed</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <h1>titre-ed <span class="version">sketch 0</span></h1>
+  <p class="lede">Expression titres from a spreadsheet: mean titre per construct, spread between
+  replicates, and expected yield. Runs in your browser; nothing is uploaded.</p>
+
+  <section>
+    <h2>1 · Load</h2>
+    <p>Paste cells straight from Excel, or load a CSV or TSV file. The first row is the header.</p>
+    <p class="row">
+      <input type="file" id="file" accept=".csv,.tsv,.txt">
+      <button id="example" type="button">Try the example</button>
+    </p>
+    <textarea id="paste" rows="7" spellcheck="false" placeholder="Construct	Titre (mg/L)	Dilution	Volume (mL)"></textarea>
+  </section>
+
+  <section id="columns" hidden>
+    <h2>2 · Columns</h2>
+    <p>Guessed from the header; change any that are wrong.</p>
+    <div id="roles" class="roles"></div>
+  </section>
+
+  <section id="results" hidden>
+    <h2>3 · Titres</h2>
+    <p id="note" class="note"></p>
+    <svg id="chart" role="img" aria-label="Mean titre per sample"></svg>
+    <table id="table">
+      <thead><tr>
+        <th>Sample</th><th class="num">n</th><th class="num">Titre (mg/L)</th><th class="num">SD</th>
+        <th class="num">CV (%)</th><th class="num">Volume (mL)</th><th class="num">Yield (mg)</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="row">
+      <button id="copy" type="button">Copy table</button>
+      <button id="download" type="button">Download TSV</button>
+    </p>
+    <p class="note">Titre = measured value × dilution factor. Yield = mean titre × culture volume.
+    SD is between replicate rows of the same sample (n − 1).</p>
+  </section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
