@@ -1,2 +1,4 @@
 .DS_Store
 node_modules/
+# Real runs and notebook pages stay out of the public repository.
+examples/

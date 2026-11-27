@@ -6,7 +6,7 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; }
-main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+main { max-width: 900px; margin: 0 auto; padding: 24px 16px 64px; }
 h1 { font-size: 26px; margin: 0 0 4px; }
 h2 { font-size: 16px; margin: 28px 0 6px; padding-top: 14px; border-top: 1px solid var(--line); }
 .version { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 6px; }
@@ -30,3 +30,28 @@ th { font-size: 12px; color: var(--muted); font-weight: 600; }
 #chart .err { stroke: var(--fg); stroke-width: 1.5; }
 #chart .lab, #chart .val { fill: var(--fg); font-size: 12px; }
 #chart .val { fill: var(--muted); }
+
+/* version 1 */
+code { font: 13px ui-monospace, Menlo, monospace; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+details { margin: 8px 0; }
+summary { cursor: pointer; color: var(--muted); }
+.error { color: #c0392b; font-weight: 600; }
+.roles label[hidden] { display: none; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; margin-top: 10px; }
+@media (max-width: 700px) { .split { grid-template-columns: 1fr; } }
+.paper { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 4px; }
+.paper svg { display: block; width: 100%; height: auto; }
+#standards { width: auto; margin: 0; }
+tr.off td { color: var(--muted); }
+#titres tr.first td { border-top: 2px solid var(--line); }
+#titres tr.out td:not(.name):not(.avg) { background: color-mix(in srgb, #f0a030 28%, transparent); }
+#titres td.name, #titres td.avg { vertical-align: top; font-weight: 600; color: var(--fg); background: none; }
+#titres td.flag { font-size: 12px; color: var(--muted); white-space: nowrap; }
+#notebook { font: 14px/1.5 system-ui, sans-serif; }
+#bars { width: 100%; height: auto; margin-top: 8px; }
+#bars .bar { fill: var(--accent); }
+#bars .err { stroke: var(--fg); stroke-width: 1.5; }
+#bars .lab, #bars .val { fill: var(--fg); font-size: 12px; }
+#bars .val { fill: var(--muted); }
+.scroll { overflow-x: auto; }
+#titres td.name { white-space: nowrap; }
